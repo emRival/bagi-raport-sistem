@@ -100,8 +100,8 @@ export default function TV() {
             fetchStats()
 
             if (soundEnabledRef.current) {
-                const normalText = `Panggilan kepada wali siswa atas nama ${data.studentName}, kelas ${data.className}. Silakan menuju ruang kelas sekarang.`
-                const repeatText = `Diulangi. Panggilan kepada wali siswa atas nama ${data.studentName}, kelas ${data.className}. Silakan menuju ruang kelas sekarang.`
+                const normalText = `Panggilan kepada wali santri atas nama ${data.studentName}, kelas ${data.className}. Silakan menuju ruang kelas sekarang.`
+                const repeatText = `Diulangi. Panggilan kepada wali santri atas nama ${data.studentName}, kelas ${data.className}. Silakan menuju ruang kelas sekarang.`
 
                 if (data.isRecall) {
                     addToQueue(repeatText, { type: 'call', name: data.studentName, class: data.className, isRepeat: true })
