@@ -303,7 +303,7 @@ export default function TV() {
                             <div
                                 key={cls.id}
                                 className={cn(
-                                    "relative flex flex-col rounded-[2rem] border transition-all duration-500 ease-out overflow-hidden min-h-[180px]",
+                                    "relative flex flex-col rounded-[2rem] border transition-all duration-500 ease-out overflow-hidden min-h-[220px]",
                                     isActiveCall
                                         ? "bg-blue-600 border-blue-500 shadow-[0_20px_50px_-12px_rgba(37,99,235,0.4)] scale-[1.03] z-20 text-white"
                                         : isOnline
@@ -311,29 +311,56 @@ export default function TV() {
                                             : "bg-slate-100/50 border-slate-200 opacity-60 grayscale-[0.5]"
                                 )}
                             >
-                                <div className="p-6 flex flex-col h-full relative z-10">
-                                    <div className="flex items-center justify-between mb-4 border-b border-inherit pb-4 opacity-80">
-                                        <div className="text-xl font-black tracking-tight uppercase">{cls.name}</div>
-                                        <div className={cn("w-2.5 h-2.5 rounded-full shadow-sm", isActiveCall ? "bg-white animate-pulse" : isOnline ? "bg-emerald-500 animate-pulse" : "bg-slate-400")} />
+                                <div className="p-5 flex flex-col h-full relative z-10">
+                                    <div className="flex items-center justify-between mb-3 border-b border-inherit pb-3">
+                                        <div className="text-lg font-black tracking-tight uppercase">{cls.name}</div>
+                                        <div className="flex items-center gap-2">
+                                            {isActiveCall && (
+                                                <span className="text-[10px] font-black uppercase tracking-wider bg-white/20 px-2 py-1 rounded-full">Dipanggil</span>
+                                            )}
+                                            <div className={cn("w-2.5 h-2.5 rounded-full shadow-sm", isActiveCall ? "bg-white animate-pulse" : isOnline ? "bg-emerald-500 animate-pulse" : "bg-slate-400")} />
+                                        </div>
                                     </div>
 
-                                    <div className="flex-1 flex flex-col justify-center">
+                                    <div className="flex-1 flex flex-col justify-center min-h-[72px]">
                                         {isActiveCall ? (
-                                            <div className="animate-in fade-in zoom-in duration-300 text-center">
-                                                <p className="text-[10px] font-black uppercase tracking-[0.2em] mb-2 opacity-80 text-blue-100">Sedang Dipanggil</p>
-                                                <p className="text-2xl font-black leading-tight line-clamp-2">{activeStudent}</p>
+                                            <div className="animate-in fade-in zoom-in duration-300">
+                                                <p className="text-[10px] font-black uppercase tracking-[0.2em] mb-2 opacity-80 text-blue-100">Nama Santri</p>
+                                                <p className="text-xl font-black leading-snug break-words line-clamp-3">{activeStudent}</p>
                                             </div>
                                         ) : (
-                                            <div className="flex items-baseline gap-2">
-                                                <div className="text-6xl font-black tracking-tighter tabular-nums leading-none text-slate-900">
-                                                    {cls.waiting}
+                                            <div className="flex items-end justify-between gap-3">
+                                                <div>
+                                                    <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1">Menunggu</p>
+                                                    <div className="text-5xl font-black tracking-tighter tabular-nums leading-none text-slate-900">
+                                                        {cls.waiting}
+                                                    </div>
                                                 </div>
-                                                <div className="text-xs font-black text-slate-400 uppercase tracking-widest">Antri</div>
+                                                <div className="text-right">
+                                                    <p className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-1">Selesai</p>
+                                                    <div className="text-2xl font-black tracking-tight tabular-nums leading-none text-slate-500">
+                                                        {cls.finished}
+                                                    </div>
+                                                </div>
                                             </div>
                                         )}
                                     </div>
+
+                                    <div className={cn(
+                                        "mt-4 pt-3 border-t flex items-center justify-between text-[11px] font-bold uppercase tracking-wider",
+                                        isActiveCall ? "border-white/20 text-blue-100" : "border-slate-100 text-slate-500"
+                                    )}>
+                                        <span className="flex items-center gap-1.5">
+                                            <ClockIcon className="w-3.5 h-3.5" />
+                                            Antri: {cls.waiting}
+                                        </span>
+                                        <span className="flex items-center gap-1.5">
+                                            <CheckCircle2 className="w-3.5 h-3.5" />
+                                            Selesai: {cls.finished}
+                                        </span>
+                                    </div>
                                 </div>
-                                <div className={cn("h-2 w-full absolute bottom-0", isActiveCall ? "bg-white/20" : isOnline ? "bg-blue-500" : "bg-slate-300")} />
+                                <div className={cn("h-1.5 w-full absolute bottom-0", isActiveCall ? "bg-white/25" : isOnline ? "bg-blue-500" : "bg-slate-300")} />
                             </div>
                         )
                     })}
