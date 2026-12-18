@@ -256,6 +256,22 @@ router.get('/activity', (req, res) => {
     }
 })
 
+// Get last known parent phone for a student (for check-in suggestion)
+router.get('/last-phone/:studentId', authMiddleware, (req, res) => {
+    try {
+        const row = db.prepare(`
+            SELECT parent_phone FROM queue
+            WHERE student_id = ? AND parent_phone IS NOT NULL AND parent_phone != ''
+            ORDER BY check_in_time DESC
+            LIMIT 1
+        `).get(req.params.studentId)
+        res.json({ parent_phone: row?.parent_phone || null })
+    } catch (error) {
+        logger.error('Get last phone error:', error)
+        res.status(500).json({ error: 'Internal server error' })
+    }
+})
+
 // Check-in student with phone number
 router.post('/checkin', checkInLimiter, validate(checkInSchema), (req, res) => {
     try {

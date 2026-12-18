@@ -25,6 +25,7 @@ export default function Checkin() {
     const [results, setResults] = useState([])
     const [selectedStudent, setSelectedStudent] = useState(null)
     const [parentPhone, setParentPhone] = useState('')
+    const [suggestedPhone, setSuggestedPhone] = useState('')
     const [loading, setLoading] = useState(false)
     const [checkingIn, setCheckingIn] = useState(false)
     const [stats, setStats] = useState({ waiting: 0, finished: 0, total: 0 })
@@ -90,12 +91,24 @@ export default function Checkin() {
     }, [query, checkedInIds])
 
     // --- HANDLERS ---
-    const handleSelectStudent = (student) => {
+    const handleSelectStudent = async (student) => {
         setSelectedStudent(student)
         setQuery('')
         setResults([])
-        // If student already has a parent phone in database, pre-fill it
-        setParentPhone(student.parent_phone || '')
+        // Manual input utama; nomor sebelumnya jadi saran saja
+        setParentPhone('')
+        setSuggestedPhone(student.parent_phone || '')
+
+        // Ambil nomor terakhir dari riwayat check-in (jika ada)
+        try {
+            const res = await queueApi.getLastPhone(student.id)
+            if (res?.parent_phone) {
+                setSuggestedPhone(res.parent_phone)
+            }
+        } catch (e) {
+            // Abaikan jika gagal ambil saran nomor
+        }
+
         // Focus phone input after selection
         setTimeout(() => phoneInputRef.current?.focus(), 150)
     }
@@ -138,6 +151,7 @@ export default function Checkin() {
     const handleClearSelection = () => {
         setSelectedStudent(null)
         setParentPhone('')
+        setSuggestedPhone('')
         setQuery('')
         setTimeout(() => inputRef.current?.focus(), 100)
     }
@@ -357,7 +371,19 @@ export default function Checkin() {
                                             onChange={(e) => setParentPhone(e.target.value.replace(/\D/g, ''))}
                                             onKeyPress={(e) => e.key === 'Enter' && handleCheckin()}
                                         />
-                                        <p className="text-[11px] text-slate-500 font-medium italic">* Kosongkan jika tidak ada. Notifikasi akan dikirim ke nomor ini.</p>
+                                        {suggestedPhone && parentPhone !== suggestedPhone && (
+                                            <button
+                                                type="button"
+                                                onClick={() => setParentPhone(suggestedPhone)}
+                                                className="w-full flex items-center justify-between gap-3 px-3 py-2 rounded-lg border border-blue-200 bg-blue-50 hover:bg-blue-100 transition-colors text-left"
+                                            >
+                                                <span className="text-xs font-medium text-blue-700">
+                                                    Saran nomor: <span className="font-black tracking-wide">{suggestedPhone}</span>
+                                                </span>
+                                                <span className="text-[11px] font-bold text-blue-600 whitespace-nowrap">Pakai nomor ini</span>
+                                            </button>
+                                        )}
+                                        <p className="text-[11px] text-slate-500 font-medium italic">* Input manual utama. Klik saran nomor jika sesuai. Kosongkan jika tidak ada.</p>
                                     </div>
                                 </div>
 

@@ -113,7 +113,9 @@ export const queueApi = {
 
     remove: (id) => api(`/queue/${id}`, { method: 'DELETE' }),
 
-    reset: () => api('/queue/reset', { method: 'DELETE' })
+    reset: () => api('/queue/reset', { method: 'DELETE' }),
+
+    getLastPhone: (studentId) => api(`/queue/last-phone/${studentId}`)
 }
 
 // Settings API
